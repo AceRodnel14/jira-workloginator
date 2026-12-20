@@ -2,6 +2,7 @@
 
 ## 1.1.0
 
+- Merge requests show code checks and container vulnerability reports before changes are merged and publish scan metrics for dashboards.
 - `/`: the chart has a **Per day / Per week** switch. **Per day** (the default after each fetch) is one line chart
   of hours per day over the whole range, also for ranges longer than a month (weekends shaded, reference line,
   hover for the day total). **Per week** is the existing Monday-to-Sunday bar chart with per-ticket segments.
