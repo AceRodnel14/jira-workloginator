@@ -211,7 +211,10 @@ dialog.modal { overflow: hidden; }
 .copy-buffer { position: fixed; top: 0; left: -9999px; opacity: 0; }
 .copy-buffer.visible { left: 12px; top: 12px; opacity: 1; z-index: 50; width: min(420px, 90vw); height: 80px; }
 .logo { color: var(--text); flex: none; }
+.custom-logo { object-fit: contain; }
 .brand-block .logo { margin-bottom: 6px; }
+.icon-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.icon-preview { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--radius-sm); background: repeating-conic-gradient(color-mix(in srgb, var(--surface-2) 85%, var(--muted) 15%) 0% 25%, var(--surface-2) 0% 50%) 50% / 12px 12px; border: 1px solid var(--border-strong); }
 
 /* info tooltips */
 .label-row { position: relative; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }

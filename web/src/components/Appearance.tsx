@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 
+import { MAX_ICON_BYTES, sanitizeSvgToDataUrl, setIcon, useAppIcon } from '../icon'
 import { applyTheme, cacheTheme, currentTheme, DEFAULT_HUE, normalizeTheme, type Theme, type ThemeMode } from '../theme'
+import { Logo } from './Logo'
 import { ErrorNote } from './ui'
 
 const MODES: { value: ThemeMode; label: string }[] = [
@@ -11,18 +13,21 @@ const MODES: { value: ThemeMode; label: string }[] = [
 const STOPS = Array.from({ length: 13 }, (_, i) => `hsl(${i * 30} 85% 50%)`).join(', ')
 
 /**
- * Mode and accent colour picker. Changes apply at once and are cached in this browser.
- * `onSave` persists them elsewhere (e.g. to the account on the server); when it rejects, the
- * last saved theme is restored.
+ * Mode, accent colour, and app icon picker. Changes apply at once and are cached in this browser.
+ * `onSave` persists theme changes elsewhere (e.g. to the account on the server); when it rejects,
+ * the last saved theme is restored.
  */
 export function Appearance({ onSave }: { onSave?: (t: Theme) => Promise<void> }) {
   // Start from the theme that is applied right now, not from a possibly stale copy.
   const [theme, setTheme] = useState(() => currentTheme())
   const [error, setError] = useState<string | null>(null)
+  const customIcon = useAppIcon()
+  const [iconError, setIconError] = useState<string | null>(null)
   const saved = useRef(theme)
   const timer = useRef<number | undefined>(undefined)
   const seq = useRef(0)
   const sliderRef = useRef<HTMLInputElement>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     // Draw the slider track gradient through the CSSOM (inline style attributes are blocked by the CSP).
@@ -52,6 +57,29 @@ export function Appearance({ onSave }: { onSave?: (t: Theme) => Promise<void> })
     }, 300)
   }
 
+  async function handleIconFile(e: ChangeEvent<HTMLInputElement>) {
+    const input = e.currentTarget
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file) return
+    setIconError(null)
+    const okType = file.type === 'image/svg+xml' || (file.type === '' && file.name.toLowerCase().endsWith('.svg'))
+    if (!okType) {
+      setIconError('Please choose an SVG file (.svg).')
+      return
+    }
+    if (file.size > MAX_ICON_BYTES) {
+      setIconError('The SVG file is larger than 32 KB.')
+      return
+    }
+    try {
+      const dataUrl = sanitizeSvgToDataUrl(await file.text())
+      setIcon(dataUrl)
+    } catch (err) {
+      setIconError(err instanceof Error ? err.message : 'Could not load the SVG icon.')
+    }
+  }
+
   return (
     <div className="stack">
       <div className="field">
@@ -73,6 +101,23 @@ export function Appearance({ onSave }: { onSave?: (t: Theme) => Promise<void> })
           <button type="button" className="btn small" disabled={theme.hue === null} onClick={() => change({ hue: null })}>Reset colour</button>
         </div>
       </div>
+      <div className="field">
+        <span className="field-label" id="icon-label">App icon</span>
+        <div className="icon-row" aria-labelledby="icon-label">
+          <span className="icon-preview" aria-hidden="true">
+            <Logo height={32} />
+          </span>
+          <input ref={fileRef} type="file" accept=".svg,image/svg+xml" hidden onChange={(e) => void handleIconFile(e)} />
+          <button type="button" className="btn small" onClick={() => fileRef.current?.click()}>
+            {customIcon ? 'Change SVG...' : 'Choose SVG...'}
+          </button>
+          <button type="button" className="btn small" disabled={!customIcon} onClick={() => { setIcon(null); setIconError(null) }}>
+            Reset icon
+          </button>
+        </div>
+        <span className="hint">SVG up to 32 KB. Saved in this browser.</span>
+      </div>
+      {iconError && <ErrorNote error={iconError} />}
       {error && <ErrorNote error={error} />}
     </div>
   )

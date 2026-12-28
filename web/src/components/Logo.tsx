@@ -1,5 +1,11 @@
+import { useAppIcon } from '../icon'
+
 /** The app's mark: blue arrows around a clock. Fixed colours (same drawing as public/favicon.svg, minus the title). */
 export function Logo({ height = 32 }: { height?: number }) {
+  const customIcon = useAppIcon()
+  if (customIcon) {
+    return <img className="logo custom-logo" src={customIcon} height={height} width={height} alt="" aria-hidden="true" />
+  }
   return (
     <svg className="logo" viewBox="0 0 48 48" height={height} width={height} aria-hidden="true" focusable="false">
       <path d="M8 21 L20.5 6.8 L23.5 12.5 L15.5 21 Z" fill="#fff" stroke="#0052CC" strokeWidth="1" strokeLinejoin="round"/>
