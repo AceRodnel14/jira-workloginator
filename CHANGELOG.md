@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-29
+
+- Security update: updated text-processing dependencies and the container runtime base image to resolve known denial-of-service vulnerabilities and refresh root certificates and timezone data.
+
 ## 1.2.0 - 2026-12-21
 
 - Added a custom SVG icon option in the Appearance panel to change the in-page logo and browser tab icon, saved in your browser with a one-click reset to default.
