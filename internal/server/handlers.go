@@ -11,9 +11,10 @@ import (
 )
 
 func (s *Server) handleSession(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]bool{
+	writeJSON(w, http.StatusOK, map[string]any{
 		"login_required": s.auth != nil,
 		"authenticated":  s.auth == nil || s.auth.valid(r),
+		"version":        s.cfg.Version,
 	})
 }
 

@@ -19,6 +19,7 @@ type Config struct {
 	Storage     string // "json" or "postgres"
 	DatabaseURL string // postgres only
 	JSONPath    string // json storage file; fixed, tests inject it
+	Version     string // release version set by main
 }
 
 // LoadConfig reads the config through getenv (os.Getenv, or a map in tests).

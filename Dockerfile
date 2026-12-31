@@ -9,7 +9,7 @@ RUN npm run build
 
 FROM --platform=$BUILDPLATFORM golang:1.26-alpine3.24 AS build
 ARG TARGETOS TARGETARCH
-ARG VERSION=1.2.1
+ARG VERSION=1.3.0
 WORKDIR /src
 COPY go.mod go.sum* ./
 RUN go mod download

@@ -1,6 +1,6 @@
 // Typed client for the Go API. Same origin in production (embedded UI), proxied in dev.
-export type Info = { base_url: string }
-export type Session = { login_required: boolean; authenticated: boolean }
+export type Info = { base_url: string; version?: string }
+export type Session = { login_required: boolean; authenticated: boolean; version?: string }
 export type Settings = {
   jira_domain: string
   user: string

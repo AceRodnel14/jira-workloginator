@@ -20,7 +20,7 @@ export function App() {
   }, [])
   useEffect(load, [load])
 
-  const toLogin = useCallback(() => setSession({ login_required: true, authenticated: false }), [])
+  const toLogin = useCallback(() => setSession((s) => ({ login_required: true, authenticated: false, version: s?.version })), [])
 
   async function doLogout() {
     try {
@@ -47,10 +47,14 @@ export function App() {
               <Icon name="logout" /> Logout
             </button>
           )}
-          <Menu label="Menu" items={[
+          <Menu
+            label="Menu"
+            items={[
               multi ? { label: 'Single user', href: '/' } : { label: 'Multiple users', href: '/multiple' },
               { label: 'Appearance', onClick: () => setAppearance(true) },
-            ]} />
+            ]}
+            footer={session.version ? `jira-workloginator v${session.version}` : undefined}
+          />
         </span>
       </header>
       <main className="page wide">

@@ -23,7 +23,7 @@ import (
 
 // version is the release; override at build time with
 // -ldflags "-X main.version=1.2.3".
-var version = "1.2.1"
+var version = "1.3.0"
 
 // static is the embedded web UI; nil for a backend-only app (web.go sets it).
 var static fs.FS
@@ -43,6 +43,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	cfg.Version = version
 	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: cfg.LogLevel})))
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

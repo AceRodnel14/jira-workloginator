@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 export type MenuItem = { label: ReactNode; onClick?: () => void; href?: string }
 
 /** Top-right dropdown. Closes on selection, Escape, an outside press or focus leaving it. */
-export function Menu({ label, items, ariaLabel = 'Menu' }: { label: ReactNode; items: MenuItem[]; ariaLabel?: string }) {
+export function Menu({ label, items, footer, ariaLabel = 'Menu' }: { label: ReactNode; items: MenuItem[]; footer?: ReactNode; ariaLabel?: string }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -38,6 +38,7 @@ export function Menu({ label, items, ariaLabel = 'Menu' }: { label: ReactNode; i
               <button key={i} type="button" onClick={() => { setOpen(false); it.onClick?.() }}>{it.label}</button>
             )
           ))}
+          {footer && <div className="menu-footer">{footer}</div>}
         </div>
       )}
     </div>

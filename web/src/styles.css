@@ -1,22 +1,22 @@
 :root {
-  --accent: hsl(221 86% 30%);
-  --accent-hover: hsl(221 88% 23%);
-  --accent-text: hsl(221 86% 30%);
-  --accent-soft: hsl(221 80% 94%);
-  --accent-contrast: #fff;
-  --accent-glow: hsl(216 80% 52%);
-  --accent-hi: hsl(214 87% 59%);
-  --accent-lo: hsl(224 100% 20%);
-  --bar-a: hsl(221 83% 23%);
-  --bar-b: hsl(222 80% 18%);
-  --bg: hsl(221 42% 96%);
-  --surface: hsl(221 40% 99%);
-  --surface-2: hsl(221 38% 97%);
-  --hover: hsl(221 45% 93%);
-  --text: #1c1917;
-  --muted: #6b645e;
-  --border: hsl(221 26% 88%);
-  --border-strong: hsl(221 22% 78%);
+  --accent: #114ac5;
+  --accent-hover: #0a399e;
+  --accent-text: #114ac5;
+  --accent-soft: #e3ebfc;
+  --accent-contrast: #ffffff;
+  --accent-glow: #1e70eb;
+  --accent-hi: #3a88ee;
+  --accent-lo: #031d63;
+  --bar-a: #1043b2;
+  --bar-b: #0d66d3;
+  --bg: #f1f3f9;
+  --surface: #fbfcfd;
+  --surface-2: #f4f6fa;
+  --hover: #e6eaf5;
+  --text: #151a23;
+  --muted: #586174;
+  --border: #d9dee8;
+  --border-strong: #b9c0d0;
   --red: #dc2626;
   --amber: #b45309;
   --green: #15803d;
@@ -34,18 +34,24 @@
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme='auto'] {
-    --accent: hsl(221 74% 52%);
-    --accent-hover: hsl(221 76% 46%);
-    --accent-text: hsl(221 80% 64%);
-    --accent-soft: hsl(221 45% 16%);
-    --bg: hsl(221 28% 8%);
-    --surface: hsl(221 24% 11%);
-    --surface-2: hsl(221 24% 14%);
-    --hover: hsl(221 26% 17%);
-    --text: #efeae6;
-    --muted: #a39a93;
-    --border: hsl(221 22% 20%);
-    --border-strong: hsl(221 20% 29%);
+    --accent: #5687f0;
+    --accent-hover: #6e99f7;
+    --accent-text: #5687f0;
+    --accent-soft: #14213d;
+    --accent-contrast: #0b1017;
+    --accent-glow: #1e70eb;
+    --accent-hi: #3a88ee;
+    --accent-lo: #031d63;
+    --bar-a: #1843a0;
+    --bar-b: #1663c0;
+    --bg: #0f121a;
+    --surface: #141924;
+    --surface-2: #1a202d;
+    --hover: #202737;
+    --text: #eaecf1;
+    --muted: #99a1b2;
+    --border: #252e41;
+    --border-strong: #36435e;
     --red: #f87171;
     --amber: #f5b042;
     --green: #4ade80;
@@ -59,18 +65,24 @@
   }
 }
 :root[data-theme='dark'] {
-  --accent: hsl(221 74% 52%);
-  --accent-hover: hsl(221 76% 46%);
-  --accent-text: hsl(221 80% 64%);
-  --accent-soft: hsl(221 45% 16%);
-  --bg: hsl(221 28% 8%);
-  --surface: hsl(221 24% 11%);
-  --surface-2: hsl(221 24% 14%);
-  --hover: hsl(221 26% 17%);
-  --text: #efeae6;
-  --muted: #a39a93;
-  --border: hsl(221 22% 20%);
-  --border-strong: hsl(221 20% 29%);
+  --accent: #5687f0;
+  --accent-hover: #6e99f7;
+  --accent-text: #5687f0;
+  --accent-soft: #14213d;
+  --accent-contrast: #0b1017;
+  --accent-glow: #1e70eb;
+  --accent-hi: #3a88ee;
+  --accent-lo: #031d63;
+  --bar-a: #1843a0;
+  --bar-b: #1663c0;
+  --bg: #0f121a;
+  --surface: #141924;
+  --surface-2: #1a202d;
+  --hover: #202737;
+  --text: #eaecf1;
+  --muted: #99a1b2;
+  --border: #252e41;
+  --border-strong: #36435e;
   --red: #f87171;
   --amber: #f5b042;
   --green: #4ade80;
@@ -160,9 +172,12 @@ section > .card + .card, section > .note + .card { margin-top: 16px; }
 .seg button.on { background: var(--surface); color: var(--accent-text); box-shadow: var(--shadow); }
 .seg button:focus-visible { outline-offset: 1px; }
 .chart-view-bar { margin-bottom: 10px; }
-.hue { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 6px; background: linear-gradient(to right, var(--stops)); }
-.hue::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); cursor: pointer; }
-.hue::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); cursor: pointer; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.swatch { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 2px solid var(--border); border-radius: 50%; background: var(--surface); cursor: pointer; transition: border-color 0.12s, transform 0.12s; }
+.swatch:hover { border-color: var(--border-strong); transform: scale(1.05); }
+.swatch.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.color-well { width: 40px; height: 34px; padding: 2px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+.hex-input { width: 112px; height: 34px; padding: 0 10px; font-size: 13.5px; }
 
 /* notes and badges */
 .note { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 14px; }
@@ -233,6 +248,7 @@ dialog.modal { overflow: hidden; }
 .menu-list a:hover, .menu-list a:focus-visible { background: var(--hover); }
 .menu-list button:hover, .menu-list button:focus-visible { background: var(--hover); }
 .menu-list button:focus-visible { outline-offset: -2px; outline-color: var(--accent); }
+.menu-footer { margin-top: 4px; padding: 6px 10px 2px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
 
 /* workloginator layout */
 .page.wide { max-width: 1280px; }
