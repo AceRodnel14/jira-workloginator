@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 - 2027-01-02
+
+- Refined the **App icon** picker in Appearance with a cleaner rounded preview box and icon-labelled upload and reset buttons.
+
 ## 1.3.0 - 2026-12-31
 
 - Replaced the accent hue slider in Appearance with a paired light and dark cobalt hex palette, curated hex colour swatches, and a custom `#RRGGBB` colour picker.

@@ -228,8 +228,10 @@ dialog.modal { overflow: hidden; }
 .logo { color: var(--text); flex: none; }
 .custom-logo { object-fit: contain; }
 .brand-block .logo { margin-bottom: 6px; }
-.icon-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.icon-preview { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--radius-sm); background: repeating-conic-gradient(color-mix(in srgb, var(--surface-2) 85%, var(--muted) 15%) 0% 25%, var(--surface-2) 0% 50%) 50% / 12px 12px; border: 1px solid var(--border-strong); }
+.icon-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.icon-preview { display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--accent); }
+.icon-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.icon-btn { height: 34px; padding: 0 12px; font-size: 13.5px; }
 
 /* info tooltips */
 .label-row { position: relative; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }

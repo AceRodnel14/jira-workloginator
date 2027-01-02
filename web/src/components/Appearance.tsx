@@ -16,7 +16,7 @@ import {
   type ThemeMode,
 } from '../theme'
 import { Logo } from './Logo'
-import { ErrorNote } from './ui'
+import { ErrorNote, Icon } from './ui'
 
 const MODES: { value: ThemeMode; label: string }[] = [
   { value: 'default', label: 'Default' },
@@ -190,20 +190,22 @@ export function Appearance({ onSave }: { onSave?: (t: Theme) => Promise<void> })
       <div className="field">
         <span className="field-label" id="icon-label">App icon</span>
         <div className="icon-row" aria-labelledby="icon-label">
-          <span className="icon-preview" aria-hidden="true">
+          <div className="icon-preview" aria-hidden="true">
             <Logo height={32} />
-          </span>
-          <input ref={fileRef} type="file" accept=".svg,image/svg+xml" hidden onChange={(e) => void handleIconFile(e)} />
-          <button type="button" className="btn small" onClick={() => fileRef.current?.click()}>
-            {customIcon ? 'Change SVG...' : 'Choose SVG...'}
-          </button>
-          <button type="button" className="btn small" disabled={!customIcon} onClick={() => { setIcon(null); setIconError(null) }}>
-            Reset icon
-          </button>
+          </div>
+          <div className="icon-actions">
+            <input ref={fileRef} type="file" accept=".svg,image/svg+xml" hidden onChange={(e) => void handleIconFile(e)} />
+            <button type="button" className="btn icon-btn" onClick={() => fileRef.current?.click()}>
+              <Icon name="upload" size={15} /> {customIcon ? 'Change SVG…' : 'Choose SVG…'}
+            </button>
+            <button type="button" className="btn icon-btn" disabled={!customIcon} onClick={() => { setIcon(null); setIconError(null) }}>
+              <Icon name="reset" size={15} /> Reset icon
+            </button>
+          </div>
         </div>
         <span className="hint">SVG up to 32 KB. Saved in this browser.</span>
+        {iconError && <ErrorNote error={iconError} />}
       </div>
-      {iconError && <ErrorNote error={iconError} />}
       {error && <ErrorNote error={error} />}
     </div>
   )
